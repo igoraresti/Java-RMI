@@ -13,38 +13,38 @@ import juegos.interfaces.*;
  */
 public class Cliente  {
     public static void main(String[] args)  {
-        System.out.println(args[0]);
         if( args.length != 2 ) {
             System.out.println( "Usage: Cliente <server_host> <port>" );
             return;
         }
+        System.out.println(args[0]);
         String host = args[0];
         String port = args[1];
+
+        try{
+            Trivial cal = (Trivial)java.rmi.Naming.lookup("//" + host + ":" + port + "/PruebaRMI");
+            play(cal);
+        }
+        catch( Exception e ) {
+        }
+    }
+
+    public static void play(Trivial cal) throws RemoteException {
         char r;
         String erantzuna,galdera;
         System.out.println("\nBienvenido al trivial. Responde a las preguntas");
-        try{
-        Trivial cal = (Trivial)java.rmi.Naming.lookup("//" + host + ":" + port + "/PruebaRMI");
-        
         do{
-            
-            galdera=cal.getQuestion().substring(0);
+            galdera = cal.getQuestion();
             System.out.println(galdera);
-            erantzuna=Teclado.LeeCadena().substring(0);
+            erantzuna = Teclado.LeeCadena();
             if(cal.checkAnswer(erantzuna))
                 System.out.println("\nHas acertado la pregunta!");
             else
                 System.out.println("\nHas fallado la pregunta!");
 
             System.out.println("\nQuieres volver a jugar? s/n");
-            r=Teclado.LeeCaracter();
+            r = Teclado.LeeCaracter();
         }
-        while(r=='s');
-        }
-        catch( Exception e ) {
-            e.printStackTrace();}
-        
-        
+        while(r == 's');
     }
-    
 }
